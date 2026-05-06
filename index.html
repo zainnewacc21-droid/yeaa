@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Special Message for Humairaa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap');
+
+        body {
+            background: #fff5f7;
+            font-family: 'Quicksand', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .floating-item {
+            position: absolute;
+            font-size: 20px;
+            pointer-events: none;
+            animation: float 4s linear forwards;
+            z-index: 0;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+
+        .card {
+            box-shadow: 0 10px 30px rgba(255, 182, 193, 0.4);
+            transition: transform 0.3s ease;
+            z-index: 10;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #ff85a2, #ff4d6d);
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            filter: brightness(1.1);
+        }
+
+        #noBtn {
+            position: relative;
+            transition: all 0.2s ease;
+        }
+
+        .hidden-content {
+            display: none;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .rundown-item {
+            border-left: 3px solid #ff4d6d;
+            margin-bottom: 1rem;
+            padding-left: 1rem;
+            text-align: left;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4">
+
+    <!-- Container Utama -->
+    <div id="mainContainer" class="bg-white p-8 rounded-3xl card max-w-md w-full text-center relative overflow-hidden">
+        
+        <!-- View 1: Ajakan Awal -->
+        <div id="initialView" class="fade-in">
+            <div class="text-5xl mb-4">✨</div>
+            <h1 class="text-3xl font-bold text-[#ff4d6d] mb-2">halo humairaa!</h1>
+            <p class="text-gray-400 text-sm mb-6">.........</p>
+            
+            <div class="mb-8 p-5 bg-pink-50 rounded-2xl border-2 border-dashed border-pink-200">
+                <p class="text-gray-700 text-lg">
+                    minta waktunya sebentar yaa buat buka inii...
+                </p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <button onclick="showSuccess()" class="btn-primary text-white px-10 py-3 rounded-full font-bold w-full sm:w-auto shadow-lg shadow-pink-200">
+                    bolehh
+                </button>
+                <button id="noBtn" onmouseover="moveButton()" onclick="moveButton()" class="bg-gray-100 text-gray-400 px-8 py-3 rounded-full font-semibold w-full sm:w-auto">
+                    ngga dulu
+                </button>
+            </div>
+        </div>
+
+        <!-- View 2: Konfirmasi -->
+        <div id="successView" class="hidden-content fade-in">
+            <div class="text-6xl mb-4">🥳</div>
+            <h1 class="text-3xl font-bold text-[#ff4d6d] mb-4">yaaaay!</h1>
+            <p class="text-gray-700 text-lg mb-8 leading-relaxed">
+                inii humairaa, aku udah siapin rundown-nya wkwk! <br>
+                pencet lagi yaww! 👇
+            </p>
+            <button onclick="showRundown()" class="btn-primary text-white px-10 py-3 rounded-full font-bold shadow-lg">
+                iniii ✨
+            </button>
+        </div>
+
+        <!-- View 3: Rundown -->
+        <div id="rundownView" class="hidden-content fade-in">
+            <h2 class="text-2xl font-bold text-[#ff4d6d] mb-6">inii rundownnyaa</h2>
+            
+            <div class="space-y-4 mb-8">
+                <div class="rundown-item">
+                    <p class="font-bold text-[#ff758f] text-sm">10.00-12.00</p>
+                    <p class="text-gray-700">nonton cgv/rajawali </p>
+                </div>
+                <div class="rundown-item">
+                    <p class="font-bold text-[#ff758f] text-sm">12.30-13.30</p>
+                    <p class="text-gray-700">ke rita mall, gramed, dll</p>
+                </div>
+                <div class="rundown-item">
+                    <p class="font-bold text-[#ff758f] text-sm">14.00-15.30</p>
+                    <p class="text-gray-700">makan, nongkrong gituu</p>
+                </div>
+                <div class="rundown-item">
+                    <p class="font-bold text-[#ff758f] text-sm">15.30</p>
+                    <p class="text-gray-700">pulangg</p>
+                </div>
+            </div>
+
+            <p class="text-sm text-gray-400 italic mb-6">wkwk maaf ya iseng bikin kaya gini</p>
+            
+            <button onclick="location.reload()" class="text-[#ff4d6d] font-semibold text-sm hover:underline">
+                Ulang dari awal
+            </button>
+        </div>
+    </div>
+
+    <script>
+        function moveButton() {
+            const btn = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - btn.clientWidth - 50);
+            const y = Math.random() * (window.innerHeight - btn.clientHeight - 50);
+            btn.style.position = 'fixed';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+            btn.style.zIndex = '100';
+        }
+
+        function showSuccess() {
+            document.getElementById('initialView').classList.add('hidden-content');
+            document.getElementById('successView').classList.remove('hidden-content');
+            setInterval(() => createFloatingItem(['⭐', '✨', '🌸']), 300);
+        }
+
+        function showRundown() {
+            document.getElementById('successView').classList.add('hidden-content');
+            document.getElementById('rundownView').classList.remove('hidden-content');
+            setInterval(() => createFloatingItem(['🐱', '🐾', '✨', '🌸']), 200);
+        }
+
+        function createFloatingItem(icons) {
+            const item = document.createElement('div');
+            item.classList.add('floating-item');
+            item.innerHTML = icons[Math.floor(Math.random() * icons.length)];
+            item.style.left = Math.random() * 100 + 'vw';
+            item.style.top = '100vh';
+            item.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            item.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            document.body.appendChild(item);
+            setTimeout(() => item.remove(), 4000);
+        }
+    </script>
+</body>
+</html>
